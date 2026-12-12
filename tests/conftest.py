@@ -19,7 +19,7 @@ from pathlib import Path
 
 import pytest
 
-_TMP_ROOT = Path(__file__).resolve().parent.parent / ".tmp-pytest"
+_TMP_ROOT = Path(__file__).resolve().parent.parent / ".tmp" / "pytest"
 _counter = 0
 
 

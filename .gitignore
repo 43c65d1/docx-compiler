@@ -1,8 +1,7 @@
 
 # 虚拟环境
-.venv/
-# 本地开发用环境（沙箱内 .venv 不可写时的替代）
-.venv-dev/
+venv*/
+.venv*/
 
 # Python 缓存
 __pycache__/
@@ -11,7 +10,6 @@ __pycache__/
 # 工具缓存
 .pytest_cache/
 .ruff_cache/
-.ruff-cache/
 .mypy_cache/
 .coverage
 coverage.xml
@@ -30,17 +28,12 @@ release/
 
 # uv / pip 本地缓存
 .uv-cache/
+.uv/
 .cache/
 
 # 示例构建产物（跑示例就会重新生成）
 examples/*/output.html
 examples/*/output.docx
 
-# 测试与手工探针的临时目录
-.tmp/
-.tmp-pytest/
-.pytest-tmp/
-pytest-tmp/
-
-# 自用文件夹
-.self-use/
+# 临时文件夹
+*.tmp/

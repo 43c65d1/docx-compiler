@@ -29,13 +29,9 @@ jobs:
         run: uv sync --locked --extra dev --python ${{ matrix.python-version }}
 
       - name: ruff check
-        env:
-          RUFF_CACHE_DIR: .ruff-cache
         run: uv run --locked ruff check .
 
       - name: ruff format --check
-        env:
-          RUFF_CACHE_DIR: .ruff-cache
         run: uv run --locked ruff format --check .
 
       - name: mypy

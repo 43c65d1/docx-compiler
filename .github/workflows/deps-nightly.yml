@@ -64,14 +64,10 @@ jobs:
 
       - name: ruff check
         if: steps.changed.outputs.skip != 'true'
-        env:
-          RUFF_CACHE_DIR: .ruff-cache
         run: uv run --locked ruff check .
 
       - name: ruff format --check
         if: steps.changed.outputs.skip != 'true'
-        env:
-          RUFF_CACHE_DIR: .ruff-cache
         run: uv run --locked ruff format --check .
 
       - name: mypy
