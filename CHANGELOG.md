@@ -6,6 +6,11 @@
 
 ## [Unreleased]
 
+### 文档（版本与发布规范）
+
+- 新增 `docs/release.md`：版本源、版本判定、tag 规范、发布步骤、tag 保护与例外；
+- 新增 `scripts/release_check.py` 与 `tests/meta/test_release_check.py`。
+
 ### 文档（第三方许可声明）
 
 - 新增 `tests/schemas/NOTICE.md`：ECMA-376 / ISO-IEC 29500 schema 与

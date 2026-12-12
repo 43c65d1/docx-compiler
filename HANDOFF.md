@@ -208,7 +208,8 @@ ruff check . && ruff format --check . && mypy src tests && pytest
     Git Bash/MSYS2 在前，`tar` 是 GNU tar，它把 `C:\...` 当远程主机名，tar.gz 会失败。
   详见 [scripts/README.md](scripts/README.md)。
 - 改版本号要动**三处**：`pyproject.toml`、`uv.lock` 里 docxc 那一行、
-  `cli.py` 的兜底常量（测试会校验一致性）。
+  `cli.py` 的兜底常量（测试与 `scripts/release_check.py` 会校验一致性）；
+  发布步骤见 [docs/release.md](docs/release.md)。
 
 ## 8. 已知限制与不做的事
 
