@@ -1,10 +1,12 @@
 # Changelog
 
-本文件记录 DocGen 的对外可见变化。格式参考
+本文件记录 DOCX Compiler 的对外可见变化。格式参考
 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循
 [语义化版本](https://semver.org/lang/zh-CN/)。
 
 ## [Unreleased]
+
+## [0.2.0b1] - 2026-12-11
 
 ### 破坏性变更（更名 DOCX Compiler）
 
@@ -473,7 +475,6 @@
 - Word 实测：默认文档标题 `Font.Color` 为黑色，样例标题不再显示蓝色。
 - 新增 `tests/test_heading_defaults.py`（4 项）。
 
-## [Unreleased]
 ### 新增（浮动图片 / 文字环绕）
 
 - `[[img:path wrap=square]]`：图片从「独占一行的块级对象」变成**浮动图片**
