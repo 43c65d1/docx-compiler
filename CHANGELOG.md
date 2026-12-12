@@ -6,6 +6,11 @@
 
 ## [Unreleased]
 
+### 文档（第三方许可声明）
+
+- 新增 `tests/schemas/NOTICE.md`：ECMA-376 / ISO-IEC 29500 schema 与
+  W3C XML schema 的归属与许可；`THIRD_PARTY.md` 与 schema README 链接。
+
 ## [0.2.0b1] - 2026-12-11
 
 ### 破坏性变更（更名 DOCX Compiler）

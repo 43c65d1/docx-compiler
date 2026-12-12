@@ -10,6 +10,7 @@
 取自 [python-openxml/python-docx](https://github.com/python-openxml/python-docx) 仓库的
 `ref/xsd/` 目录（该目录本身是 ECMA-376 / ISO-IEC 29500 的 WordprocessingML schema，
 由 ECMA 与 ISO 免费提供）。学习借鉴时一并随附，仅用于测试校验，不参与运行时逻辑。
+许可与归属见 [NOTICE.md](NOTICE.md)。
 
 只保留了 WML 的**依赖闭环**：
 

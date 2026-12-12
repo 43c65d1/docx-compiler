@@ -24,6 +24,11 @@
 | [ruff](https://github.com/astral-sh/ruff) | `>=0.5` | MIT | lint / 格式化 |
 | [mypy](https://github.com/python/mypy) | `>=1.10` | MIT | 类型检查 |
 
+## 随附测试资源
+
+- `tests/schemas/ecma-376/*.xsd`：ECMA-376 / ISO-IEC 29500 schema 与
+  W3C XML schema；归属与许可见 [tests/schemas/NOTICE.md](tests/schemas/NOTICE.md)。
+
 ## 不随本项目分发的系统组件
 
 - **MML2OMML.XSL**：由 Microsoft Office / LibreOffice 自带。本项目只从系统路径
