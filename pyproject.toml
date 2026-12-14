@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "docx-compiler"
-version = "1.0.0"
+version = "1.0.2"
 description = "DFM + TOML -> DOCX 排版编译器"
 readme = "README.md"
 license = "MIT"
