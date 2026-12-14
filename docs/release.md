@@ -58,6 +58,55 @@ python scripts/release_check.py --tag v0.2.0b1
 检查项：三处版本一致、`CHANGELOG` 有对应小节、当前在 `main`、工作区干净、
 tag 命名/注解/指向 HEAD/属于 main 历史。开发中只查版本与 CHANGELOG 时可省略 `--tag`。
 
+## 发布产物
+
+```bash
+uv build --out-dir .tmp/release
+python scripts/release_notes.py vX > .tmp/release/RELEASE_NOTES.md
+bash scripts/package.sh .tmp/release
+(cd .tmp/release && sha256sum * > SHA256SUMS)
+```
+
+- wheel / sdist：`docx_compiler-<version>*`；
+- 源码包：`docx-compiler-<version>-src.tar.gz` / `.zip`；
+- 校验和：`SHA256SUMS`（PowerShell 用 `Get-FileHash` 校验）；
+- wheel 必须核对：`Name: docx-compiler`、`Version`、`License-Expression: MIT`、
+  `docxc = docxc.cli:main`，且包含 `LICENSE`。
+
+## 发布说明
+
+```bash
+python scripts/release_notes.py vX
+```
+
+只提取 `CHANGELOG` 中 `## [X]` 小节，遇到下一个版本标题即停；缺小节退出码 1。
+发布说明直接作为 GitHub Release 正文，不另写一套。
+
+## 发布渠道
+
+- **首选 GitHub Release**：附 wheel、sdist、源码包、`SHA256SUMS` 与发布说明；
+- **PyPI 可选**：发行名 `docx-compiler`（当前可用，发布前再确认），需要 token；
+  不把 `.venv`、缓存、本机路径打进任何产物；
+- 版本号、tag、CHANGELOG、发布说明四者必须一致。
+
+## 发布检查清单
+
+- [ ] `python scripts/release_check.py --tag vX` 通过；
+- [ ] `python scripts/release_notes.py vX` 输出非空且覆盖变更集；
+- [ ] wheel / sdist / 源码包已生成，文件名版本正确；
+- [ ] wheel 元数据与 `docxc` 入口正确，包含 `LICENSE`；
+- [ ] 源码包含 `LICENSE` / `THIRD_PARTY.md` / `tests/schemas/NOTICE.md`，
+  不含缓存与构建产物；
+- [ ] `SHA256SUMS` 可校验；
+- [ ] GitHub Release 正文与 tag 一致；
+- [ ] 发布后 `git describe --tags` 指向 `vX`，`main` 与 tag 一致。
+
+## 回滚与撤回
+
+- 不删除已发布 tag；Release 标为 draft / 撤回附件，按 patch 版本重新发布；
+- 产物错误时保留旧 Release，补发新 patch 并在发布说明中标注；
+- 已发布 tag 不移动，确需重打按破坏性操作单独评审。
+
 ## 历史例外
 
 - `v0.1` 是早期命名，保留不动；后续一律 `vX.Y.Z`。

@@ -8,6 +8,13 @@
 | 装依赖 | `bash scripts/setup.sh --dev` | `pwsh scripts/setup.ps1 --dev` 或<br>`powershell -File scripts\setup.ps1 --dev` | `scripts\setup.cmd --dev` |
 | 打源码包 | `bash scripts/package.sh` | `pwsh scripts/package.ps1` 或<br>`powershell -File scripts\package.ps1` | `scripts\package.cmd` |
 
+## 发布辅助
+
+| 动作 | 命令 |
+|---|---|
+| 检查版本 / CHANGELOG / tag | `python scripts/release_check.py --tag vX` |
+| 提取发布说明 | `python scripts/release_notes.py vX` |
+
 ## PowerShell 版本
 
 `.ps1` 同时支持 **Windows PowerShell 5.1**（Win10/11 自带）和 **PowerShell 7+**，
