@@ -6,7 +6,11 @@
 from __future__ import annotations
 
 import re
+import shutil
+import subprocess
+import sys
 import tomllib
+import uuid
 from pathlib import Path
 from typing import Any
 
@@ -141,6 +145,30 @@ def test_release_workflow_only_runs_on_tags() -> None:
 def test_package_script_ships_license_files(name: str) -> None:
     text = (ROOT / "scripts" / "package.sh").read_text(encoding="utf-8")
     assert name in text, f"package.sh 没有把 {name} 打进包"
+
+
+@pytest.mark.skipif(
+    sys.platform == "win32" or shutil.which("bash") is None or shutil.which("zip") is None,
+    reason="需要 bash 与 zip",
+)
+def test_package_script_accepts_relative_output_dir() -> None:
+    """相对输出目录在 cd 到临时 staging 后仍要写到正确位置。"""
+    rel = Path(".tmp") / f"package-test-{uuid.uuid4().hex}"
+    out = ROOT / rel
+    try:
+        result = subprocess.run(
+            ["bash", "scripts/package.sh", rel.as_posix()],
+            cwd=ROOT,
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        assert result.returncode == 0, result.stderr
+        files = sorted(p.name for p in out.iterdir())
+        assert any(name.endswith("-src.tar.gz") for name in files), files
+        assert any(name.endswith("-src.zip") for name in files), files
+    finally:
+        shutil.rmtree(out, ignore_errors=True)
 
 
 def test_package_script_excludes_build_artifacts() -> None:

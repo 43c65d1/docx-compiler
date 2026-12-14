@@ -22,6 +22,8 @@ fi
 
 out="${1:-$root/release}"
 mkdir -p "$out"
+# 后面的 tar/zip 在 staging 目录里执行，相对路径必须先转绝对。
+out="$(cd "$out" && pwd)"
 name="docx-compiler-${version}-src"
 
 # 只打这些内容：源码 + 文档 + 示例 + 测试 + 工程配置。
