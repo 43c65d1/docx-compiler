@@ -6,6 +6,8 @@
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-15
+
 ### 修复（源码包相对输出目录）
 
 - `scripts/package.sh` 在 `cd` 到临时 staging 前把输出目录转为绝对路径；
@@ -15,7 +17,8 @@
 
 - 升级到 Node 24 运行时：`actions/checkout@v7`、`actions/setup-python@v7`、
   `astral-sh/setup-uv@v10.4.2`、`actions/cache@v6`、`softprops/action-gh-release@v3`；
-- 消除 GitHub Actions 的 Node.js 20 弃用告警。
+- 消除 GitHub Actions 的 Node.js 20 弃用告警；
+- 版本号 `1.0.0` → `1.0.2`。
 
 ## [1.0.0] - 2026-12-15
 
