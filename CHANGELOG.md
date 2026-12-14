@@ -6,6 +6,11 @@
 
 ## [Unreleased]
 
+### 修复（源码包相对输出目录）
+
+- `scripts/package.sh` 在 `cd` 到临时 staging 前把输出目录转为绝对路径；
+  release workflow 传入的相对 `.tmp/release` 不再写到错误位置。
+
 ### 维护（GitHub Actions 升级）
 
 - 升级到 Node 24 运行时：`actions/checkout@v7`、`actions/setup-python@v7`、
