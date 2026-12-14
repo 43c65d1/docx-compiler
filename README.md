@@ -15,7 +15,7 @@
 分节/页码/页眉页脚/封面、`[output]` 输出与日志系统、`[inline]` 语义名映射、
 `docxc bug-report` 报错出口。
 
-> **当前状态：测试版 `0.2.0b1`**（熟人小范围试用）。测试全绿、覆盖率 ≈89%，
+> **当前状态：稳定版 `1.0.0`**（接口与 config 按 [docs/protocol.md](docs/protocol.md) 冻结）。测试全绿、覆盖率 ≈89%，
 > 产出用官方 ECMA-376 XSD 校验。
 > **未实现**的见 [LIMITATIONS.md](LIMITATIONS.md)（例如目录 TOC 生成、预设库）。
 >
@@ -245,7 +245,7 @@ tests/
   test_renderer_anomalies.py test_heading_and_footnotes.py test_release.py …
 scripts/
   setup.sh / setup.ps1 / setup.cmd      # 装依赖：自动挑一个当前可用的软件源
-  package.sh / package.ps1 / package.cmd # 打「源码测试版」压缩包（tar.gz / zip）
+  package.sh / package.ps1 / package.cmd # 打源码发行包（tar.gz / zip）
 docs/
   dfm.md config.md ir.md crosscheck.md word.md development-manual.md
 examples/

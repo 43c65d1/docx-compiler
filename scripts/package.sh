@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 打包「源码测试版」：生成可分发的 tar.gz / zip，供熟人小范围试用。
+# 打包源码发行包：生成可分发的 tar.gz / zip。
 #
 # 定位：**不要求安装方式**——对方解压后 `uv sync --extra dev` 就能用，
 # 不需要 wheel 上架、不需要 PyPI。所以这里只打源码，不打 dist/。

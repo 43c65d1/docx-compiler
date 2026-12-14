@@ -1,5 +1,5 @@
 ﻿#!/usr/bin/env pwsh
-# 打包「源码测试版」：生成可分发的 tar.gz / zip，供熟人小范围试用。
+# 打包源码发行包：生成可分发的 tar.gz / zip。
 #
 # 这是 scripts/package.sh 的 PowerShell 版（Windows 上不必装 Git Bash）。
 # 两者行为一致：同样的内容清单、同样的打包自检、同样的产物名。

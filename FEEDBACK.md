@@ -1,6 +1,6 @@
 # 反馈模板 / 怎么提问题
 
-> 测试版阶段，任何反馈都有用。请**照下面模板填**——尤其第 1、3 项，
+> 任何阶段，反馈都有用。请**照下面模板填**——尤其第 1、3 项，
 > 缺了它们我基本没法复现。
 
 ---
@@ -120,7 +120,7 @@ uv run pytest tests/test_ooxml_schema.py -q     # 顺带确认基线没坏
 
 ---
 
-## 这个测试版最想知道的三件事
+## 最想知道的三件事
 
 按重要性排序，回答任意一条都很有价值：
 
@@ -135,5 +135,4 @@ uv run pytest tests/test_ooxml_schema.py -q     # 顺带确认基线没坏
 - **有 Git 访问**：直接开 issue，标题格式 `[docx] 简短描述` / `[html] ...` / `[cli] ...`
 - **没有**：把上面模板填好发我即可，`bug-report.txt` 作为附件。
 
-> 测试版**不保证向后兼容**：config 键与 CLI 参数可能变。每次升级请留意
-> [CHANGELOG.md](CHANGELOG.md)。
+> 1.0 起按 [docs/protocol.md](docs/protocol.md) 承诺兼容：1.x 内不破坏已文档化的 DFM / config / CLI / 错误码；破坏性变更只进 major。升级请留意 [CHANGELOG.md](CHANGELOG.md)。
