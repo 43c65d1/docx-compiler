@@ -1,4 +1,3 @@
-#!/usr/bin/env python
 """检查版本、CHANGELOG 与发布 tag 的一致性。"""
 
 from __future__ import annotations

@@ -1,4 +1,3 @@
-#!/usr/bin/env python
 """从 CHANGELOG.md 提取指定版本的发布说明。"""
 
 from __future__ import annotations
