@@ -20,18 +20,18 @@ jobs:
   latest:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
-      - uses: astral-sh/setup-uv@v5
+      - uses: astral-sh/setup-uv@v10
         with:
           enable-cache: true
 
       # 恢复上次成功运行时的版本指纹；key 每次不同，靠 restore-keys 取最近一份。
-      - uses: actions/cache/restore@v4
+      - uses: actions/cache/restore@v6
         with:
           path: .nightly-state
           key: nightly-state-${{ github.run_id }}
@@ -82,7 +82,7 @@ jobs:
         if: steps.changed.outputs.skip != 'true'
         run: mv .nightly-state/lock.sha.new .nightly-state/lock.sha
 
-      - uses: actions/cache/save@v4
+      - uses: actions/cache/save@v6
         if: steps.changed.outputs.skip != 'true'
         with:
           path: .nightly-state

@@ -6,6 +6,12 @@
 
 ## [Unreleased]
 
+### 维护（GitHub Actions 升级）
+
+- 升级到 Node 24 运行时：`actions/checkout@v7`、`actions/setup-python@v7`、
+  `astral-sh/setup-uv@v10`、`actions/cache@v6`、`softprops/action-gh-release@v3`；
+- 消除 GitHub Actions 的 Node.js 20 弃用告警。
+
 ## [1.0.0] - 2026-12-15
 
 ### 稳定性

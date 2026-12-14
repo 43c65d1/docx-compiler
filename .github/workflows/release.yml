@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # 从 main 检出：tag 必须是 main 上的提交，release_check 会校验。
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
           fetch-depth: 0
@@ -25,11 +25,11 @@ jobs:
       - name: 获取 tag
         run: git fetch --tags --force
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
-      - uses: astral-sh/setup-uv@v5
+      - uses: astral-sh/setup-uv@v10
         with:
           enable-cache: true
 
@@ -50,7 +50,7 @@ jobs:
           (cd .tmp/release && sha256sum * > SHA256SUMS)
 
       - name: 创建 GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: |
             .tmp/release/*.whl
