@@ -1,0 +1,62 @@
+name: Release
+
+# 只在 v* tag 上构建发布物；分支/PR 由 ci.yml 负责，避免每次小改动都跑发布。
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      # 从 main 检出：tag 必须是 main 上的提交，release_check 会校验。
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: 获取 tag
+        run: git fetch --tags --force
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: 安装依赖
+        run: uv sync --locked --extra dev
+
+      - name: 校验版本与 tag
+        run: uv run --locked python scripts/release_check.py --tag "${{ github.ref_name }}"
+
+      - name: 测试
+        run: uv run --locked pytest
+
+      - name: 构建产物
+        run: |
+          uv build --out-dir .tmp/release
+          bash scripts/package.sh .tmp/release
+          uv run --locked python scripts/release_notes.py "${{ github.ref_name }}" > .tmp/release/RELEASE_NOTES.md
+          (cd .tmp/release && sha256sum * > SHA256SUMS)
+
+      - name: 创建 GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            .tmp/release/*.whl
+            .tmp/release/*.tar.gz
+            .tmp/release/*.zip
+            .tmp/release/SHA256SUMS
+          body_path: .tmp/release/RELEASE_NOTES.md
+          prerelease: ${{ contains(github.ref_name, 'b') }}
+          fail_on_unmatched_files: true

@@ -130,6 +130,13 @@ def test_pyproject_declares_mit_license() -> None:
     assert "LICENSE" in project["license-files"]
 
 
+def test_release_workflow_only_runs_on_tags() -> None:
+    text = (ROOT / ".github" / "workflows" / "release.yml").read_text(encoding="utf-8")
+    assert 'tags: ["v*"]' in text
+    assert "pull_request" not in text
+    assert "branches:" not in text
+
+
 @pytest.mark.parametrize("name", ["LICENSE", "THIRD_PARTY.md"])
 def test_package_script_ships_license_files(name: str) -> None:
     text = (ROOT / "scripts" / "package.sh").read_text(encoding="utf-8")
