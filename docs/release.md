@@ -91,14 +91,15 @@ python scripts/release_notes.py vX
 
 ## 自动发布
 
-`.github/workflows/release.yml` **只在推送 `v*` tag 时触发**；分支与 PR 只跑 `ci.yml`，
-不会构建发布物。tag 必须落在 `main`：workflow 从 `main` 检出并校验 tag 指向 HEAD。
+`.github/workflows/release.yml` **只在推送 `v*` tag 时触发**；`ci.yml` 只跑分支与 PR，
+tag 推送不会额外触发 CI。分支与 PR 不会构建发布物。tag 必须落在 `main`：workflow 从 `main`
+检出并校验 tag 指向 HEAD。
 
 - 预发布 tag（`vX.Y.ZbN`）自动标记 GitHub prerelease；
 - 预览分支构建不要打正式 tag：用 `workflow_dispatch`（后续按需）或本地
   `uv build` / `scripts/package.sh`，避免占用发布 workflow；
-- 发布 workflow 会跑全量测试、`release_check`、构建 wheel/sdist/源码包、
-  生成 `SHA256SUMS` 与发布说明，再创建 GitHub Release。
+- 发布 workflow 在 Python 3.12 上跑全量测试与 `release_check`，构建 wheel/sdist/源码包、
+  生成 `SHA256SUMS` 与发布说明，再创建 GitHub Release；Python 3.11 由分支/PR CI 覆盖。
 
 ## 发布检查清单
 
