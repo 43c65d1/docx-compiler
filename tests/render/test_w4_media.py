@@ -153,6 +153,21 @@ def test_image_block_with_dimensions_renders() -> None:
     assert block.width == "2cm"
 
 
+def test_dfm_image_alt_renders_as_descr(tmp_path: Path) -> None:
+    document = _document_xml(tmp_path, "[[img:pics/photo.png alt=示意图]]\n")
+    assert 'descr="示意图"' in document
+
+
+def test_markdown_image_alt_renders_as_descr(tmp_path: Path) -> None:
+    document = _document_xml(tmp_path, "![示意图](pics/photo.png)\n")
+    assert 'descr="示意图"' in document
+
+
+def test_inline_dfm_image_alt_renders_as_descr(tmp_path: Path) -> None:
+    document = _document_xml(tmp_path, "见 [[img:pics/photo.png alt=示意图]]。\n")
+    assert 'descr="示意图"' in document
+
+
 def test_footnote_rich_content_parses() -> None:
     blocks = parse_dfm("[[fn:见 **粗体** 与 `代码`，上标^2^]]\n")
     block = blocks[0]

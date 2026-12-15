@@ -6,6 +6,12 @@
 
 ## [Unreleased]
 
+### 新增（`check --fix` 内容修复）
+
+- `[[img:...]]` 缺 `alt=` 时自动补图片文件名（去扩展名）；`alt=""` 保留为装饰图；
+- 带 `#id` 的 `caption` / `table` 空题注补固定占位 `（待补充）`；
+- `alt=` 写入 DOCX 图片的 `wp:docPr/@descr`；Markdown `![alt](...)` 的 alt 同样生效。
+
 ### 维护（CI 触发范围）
 
 - `ci.yml` 的 `push` 增加 `branches: ["**"]`：推 `v*` tag 只触发 Release，

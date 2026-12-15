@@ -20,6 +20,7 @@ from pathlib import Path
 from typing import Any
 
 from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
 
 from ..config import INLINE_STYLE_NAMES, Config, build_style_table
 from ..errors import E_CONFIG, E_UNKNOWN_STYLE, DocxcError
@@ -786,10 +787,10 @@ def _render_image_block(
             value = _image_setting(state, key)
             if value:
                 _apply_space(paragraph, edge, value)
-        _add_picture(state, paragraph, block.src, width=width, crop=crop)
+        _add_picture(state, paragraph, block.src, width=width, crop=crop, alt=block.alt)
     else:
         # 浮动图片：位置由锚点（positionH/positionV）决定，段距与段落对齐不再生效
-        _add_picture(state, paragraph, block.src, width=width, crop=crop)
+        _add_picture(state, paragraph, block.src, width=width, crop=crop, alt=block.alt)
         set_floating_picture(
             paragraph,
             wrap=floating["wrap"],
@@ -931,6 +932,7 @@ def _add_picture(
     src: str,
     width: str = "",
     crop: tuple[int, int, int, int] | None = None,
+    alt: str = "",
 ) -> None:
     """图片：相对路径按源文件所在目录解析；``width`` 支持 ``2cm`` / ``1in`` / ``120px``。
 
@@ -956,6 +958,16 @@ def _add_picture(
             run.add_picture(str(candidate), width=native[0], height=native[1])
     if crop is not None:
         set_picture_crop(paragraph, left=crop[0], top=crop[1], right=crop[2], bottom=crop[3])
+    _set_picture_alt(run, alt)
+
+
+def _set_picture_alt(run: Any, alt: str) -> None:
+    """把替代文本写进 ``wp:docPr/@descr``；空 alt 保持装饰图语义。"""
+    if not alt:
+        return
+    doc_pr = run._r.find(".//" + qn("wp:docPr"))
+    if doc_pr is not None:
+        doc_pr.set("descr", alt)
 
 
 _PARA_BORDER_STYLES = frozenset(
@@ -1184,7 +1196,7 @@ def _render_subfigures(state: _RenderState, block: NamedBlock) -> None:
     :func:`docxc.numbering.subfigure_numbers` 在构建期烘焙。总图题仍由后面的
     ``\\begin{caption}`` 负责，这样题注编号/插图清单/REF 都复用现有机制。
     """
-    items: list[tuple[NamedBlock, str, str, str, list[NamedBlock]]] = []
+    items: list[tuple[NamedBlock, str, str, str, list[NamedBlock], str]] = []
     for child in block.content:
         if not isinstance(child, NamedBlock) or child.name != "subfigure":
             continue
@@ -1192,7 +1204,16 @@ def _render_subfigures(state: _RenderState, block: NamedBlock) -> None:
         if image_block is not None:
             caption = next((node for node in child.content if isinstance(node, Paragraph)), None)
             text = "".join(_plain_text(node) for node in caption.content) if caption else ""
-            items.append((child, image_block.src, image_block.width, text, _note_children(child)))
+            items.append(
+                (
+                    child,
+                    image_block.src,
+                    image_block.width,
+                    text,
+                    _note_children(child),
+                    image_block.alt,
+                )
+            )
             continue
         # 兼容「图片 + 子题注同一段」：没有空行时 markdown 会合并成一个段落
         paragraph = next(
@@ -1210,7 +1231,7 @@ def _render_subfigures(state: _RenderState, block: NamedBlock) -> None:
         text = "".join(
             _plain_text(inline) for inline in paragraph.content if not isinstance(inline, Image)
         ).strip()
-        items.append((child, image.src, "", text, _note_children(child)))
+        items.append((child, image.src, "", text, _note_children(child), image.alt))
     if not items:
         for child in block.content:
             _render_block(state, child)
@@ -1229,11 +1250,11 @@ def _render_subfigures(state: _RenderState, block: NamedBlock) -> None:
         insideV="none",
     )
     width = _subfigure_setting(state, "width") or f"{max(20, 90 // len(items))}%"
-    for index, (child, src, image_width, text, notes) in enumerate(items):
+    for index, (child, src, image_width, text, notes, alt) in enumerate(items):
         top = table.cell(0, index)
         image_paragraph = top.paragraphs[0]
         set_paragraph_alignment(image_paragraph, "center")
-        _add_picture(state, image_paragraph, src, image_width or width)
+        _add_picture(state, image_paragraph, src, image_width or width, alt=alt)
 
         bottom = table.cell(1, index)
         subcaption = bottom.paragraphs[0]
@@ -2066,7 +2087,7 @@ def _write_cell_block(state: _RenderState, writer: _CellWriter, child: BlockNode
     elif isinstance(child, ImageBlock):
         paragraph = writer.paragraph()
         width = child.width or _image_setting(state, "width")
-        _add_picture(state, paragraph, child.src, width=width)
+        _add_picture(state, paragraph, child.src, width=width, alt=child.alt)
     elif isinstance(child, Table):
         _write_cell_table(state, writer, child)
     elif isinstance(child, StyleRule):
@@ -2764,7 +2785,7 @@ def _render_inline(
     elif isinstance(node, Link):
         _render_link(state, paragraph, node, context_style)
     elif isinstance(node, Image):
-        _add_picture(state, paragraph, node.src)
+        _add_picture(state, paragraph, node.src, alt=node.alt)
     elif isinstance(node, DiagonalHeader):
         # 表格之外没有斜线的载体：两段文字拼起来当普通文本（不静默丢内容）
         text = " ".join(part for part in (node.upper, node.lower) if part)
