@@ -134,6 +134,16 @@ def test_pyproject_declares_mit_license() -> None:
     assert "LICENSE" in project["license-files"]
 
 
+def test_ci_workflow_ignores_tags() -> None:
+    """tag 只触发 release.yml，不额外触发一次 CI。"""
+    text = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+    triggers = text.split("\njobs:", 1)[0]
+    assert "push:" in triggers
+    assert 'branches: ["**"]' in triggers
+    assert "pull_request:" in triggers
+    assert "tags:" not in triggers
+
+
 def test_release_workflow_only_runs_on_tags() -> None:
     text = (ROOT / ".github" / "workflows" / "release.yml").read_text(encoding="utf-8")
     assert 'tags: ["v*"]' in text

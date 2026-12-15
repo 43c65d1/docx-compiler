@@ -6,6 +6,12 @@
 
 ## [Unreleased]
 
+### 维护（CI 触发范围）
+
+- `ci.yml` 的 `push` 增加 `branches: ["**"]`：推 `v*` tag 只触发 Release，
+  不再额外跑一次 CI；
+- 分支/PR 仍在 Python 3.11 / 3.12 验证；tag 发布测试由 Release 在 3.12 上执行。
+
 ## [1.0.2] - 2026-12-15
 
 ### 修复（源码包相对输出目录）
