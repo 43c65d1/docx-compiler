@@ -6,6 +6,12 @@
 
 ## [Unreleased]
 
+### 新增（版本切换脚本）
+
+- 新增 `scripts/bump_version.py`：一条命令同步 `pyproject.toml`、`uv.lock` 项目条目、
+  `cli.VERSION`、README / LIMITATIONS / protocol 的当前版本；
+- `--check` 只检查不写盘；不改 CHANGELOG、tag 或 git 历史。
+
 ### 新增（预览构建 workflow）
 
 - 新增 `.github/workflows/preview.yml`：`workflow_dispatch` 手动构建指定 ref 的
