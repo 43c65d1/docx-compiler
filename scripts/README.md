@@ -14,6 +14,8 @@
 |---|---|
 | 检查版本 / CHANGELOG / tag | `python scripts/release_check.py --tag vX` |
 | 提取发布说明 | `python scripts/release_notes.py vX` |
+| 切换版本（pyproject/uv.lock/cli/文档） | `python scripts/bump_version.py X.Y.Z` |
+| 校验版本位置 | `python scripts/bump_version.py --check` |
 
 ## PowerShell 版本
 

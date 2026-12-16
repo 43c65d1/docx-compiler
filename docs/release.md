@@ -8,6 +8,16 @@
 - `src/docxc/cli.py` 的 `VERSION` 兜底常量必须同步；
 - 三处一致性由 `tests/meta/test_release.py` 与 `scripts/release_check.py` 检查。
 
+机械同步统一使用：
+
+```bash
+python scripts/bump_version.py X.Y.Z
+python scripts/bump_version.py X.Y.Z --check
+```
+
+脚本只改 `pyproject.toml` / `uv.lock` 项目条目 / `cli.VERSION` / README / LIMITATIONS /
+protocol；不改 `CHANGELOG`、tag 或 git 历史。
+
 ## 版本判定
 
 版本由**一次发布窗口的变更集**推导，不对应单个提交：
@@ -32,7 +42,7 @@
 1. 汇总 `main` 最近 tag 到 `dev` 的变更集，确定版本级别；
 2. 在 `dev` 完成 `CHANGELOG` 定版：把 `[Unreleased]` 改为 `[版本] - 日期`，
    并新开空的 `[Unreleased]`；
-3. 升 `pyproject` / `uv.lock` / `cli.VERSION`，提交 `chore(release): vX`；
+3. 运行 `python scripts/bump_version.py <版本>`（同步 pyproject / uv.lock / cli.VERSION / 文档），提交 `chore(release): vX`；
 4. 合并 `dev` 到 `main`（`--ff-only` 优先）；
 5. 在 `main` 打 annotated tag：
    `git tag -a vX -m "DOCX Compiler vX"`；
@@ -91,14 +101,16 @@ python scripts/release_notes.py vX
 
 ## 自动发布
 
-`.github/workflows/release.yml` **只在推送 `v*` tag 时触发**；分支与 PR 只跑 `ci.yml`，
-不会构建发布物。tag 必须落在 `main`：workflow 从 `main` 检出并校验 tag 指向 HEAD。
+`.github/workflows/release.yml` **只在推送 `v*` tag 时触发**；`ci.yml` 只跑分支与 PR，
+tag 推送不会额外触发 CI。分支与 PR 不会构建发布物。tag 必须落在 `main`：workflow 从 `main`
+检出并校验 tag 指向 HEAD。
 
 - 预发布 tag（`vX.Y.ZbN`）自动标记 GitHub prerelease；
-- 预览分支构建不要打正式 tag：用 `workflow_dispatch`（后续按需）或本地
-  `uv build` / `scripts/package.sh`，避免占用发布 workflow；
-- 发布 workflow 会跑全量测试、`release_check`、构建 wheel/sdist/源码包、
-  生成 `SHA256SUMS` 与发布说明，再创建 GitHub Release。
+- 预览分支构建不要打正式 tag：手动触发 `.github/workflows/preview.yml`（`workflow_dispatch`，
+  默认 `develop`），只上传 wheel/sdist/源码包与 `SHA256SUMS` 为 Actions artifact，
+  不创建 Release；也可本地 `uv build` / `scripts/package.sh`，避免占用发布 workflow；
+- 发布 workflow 在 Python 3.12 上跑全量测试与 `release_check`，构建 wheel/sdist/源码包、
+  生成 `SHA256SUMS` 与发布说明，再创建 GitHub Release；Python 3.11 由分支/PR CI 覆盖。
 
 ## 发布检查清单
 

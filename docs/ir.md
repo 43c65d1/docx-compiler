@@ -21,7 +21,7 @@ IR（中间表示）是 DOCX Compiler 的**稳定接口**：解析器只产出 I
 | `Code` | `content: str` | 行内代码 `` `x` ``，内部不再解析标记 |
 | `Math` | `latex: str`, `display: bool = False` | 行内数学 `$x^2$`；LaTeX 原样保留 |
 | `Link` | `url: str`, `content: list[InlineNode]` | `[文字](url)` |
-| `Image` | `src: str`, `alt: str = ""` | 行内 `[[img:path]]` 或 `![alt](src)` |
+| `Image` | `src: str`, `alt: str = ""` | 行内 `[[img:path alt=说明]]` 或 `![alt](src)` |
 | `Break` | — | 硬换行（行尾两空格或 `\`），或段落内的 `[[pagebreak]]` |
 | `Ref` | `target: str` | `[[ref:目标]]` 交叉引用 → Word 的 `REF` 域 |
 | `Footnote` | `content: list[InlineNode]` | `[[fn:...]]` 行内脚注 → 引用 run + `word/footnotes.xml` 条目（内容按行内节点渲染） |
@@ -36,7 +36,7 @@ IR（中间表示）是 DOCX Compiler 的**稳定接口**：解析器只产出 I
 | `ListItem` | `content: list[BlockNode]` | 列表项；嵌套列表就是 content 里再放一个 `ListBlock` |
 | `CodeBlock` | `language: str`, `content: str` | ```` ```lang ````；`language` 为空串表示纯文本 |
 | `Formula` | `latex: str`, `display: bool = True` | 独立成段的 `$$ … $$` |
-| `ImageBlock` | `src: str`, `alt: str = ""`, `width: str = ""`, `align: str = ""` | 独立一行的 `[[img:path]]`（可带 `width=`/`align=`） |
+| `ImageBlock` | `src: str`, `alt: str = ""`, `width: str = ""`, `align: str = ""` | 独立一行的 `[[img:path]]`（可带 `width=`/`align=`/`alt=`） |
 | `ThematicBreak` | — | `---` |
 | `PageBreak` | — | 独立一行的 `[[pagebreak]]` |
 | `Toc` | — | `[[toc]]` → Word 的 `TOC` 域 |

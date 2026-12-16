@@ -1,4 +1,4 @@
-# 已知限制清单（1.0.2）
+# 已知限制清单（1.0.3）
 
 > **先读这份再用。** 下面很多条目**不是 bug，是设计边界**——看着像缺陷但改不了或暂不改。
 > 每条都标了「为什么」和「怎么办」，省得你花时间排查或提重复反馈。
@@ -137,7 +137,7 @@ Word 打开时可能提示缺少某个字体（例如 `Courier`）。
 | OOXML 合法性 | 用**官方 ECMA-376 XSD** 校验产出（`tests/schemas/`），能抓出「Word 静默忽略」的错误 | |
 | 平台 | 主要在 **Windows** 上开发验证；Linux/macOS 未实测 |
 | 网络 | 装依赖用 `uv sync --frozen`，或 `scripts/` 下的 setup 入口；脚本内置清华/阿里云镜像与 PyPI 候选，也可传 `--index` / `--proxy` 指定源。 |
-| 版本 | 1.0.2；接口与 config 键按 [docs/protocol.md](docs/protocol.md) 的兼容承诺 |
+| 版本 | 1.0.3；接口与 config 键按 [docs/protocol.md](docs/protocol.md) 的兼容承诺 |
 
 ---
 

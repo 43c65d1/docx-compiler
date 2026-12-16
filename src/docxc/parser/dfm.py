@@ -388,9 +388,11 @@ def _inline_to_ir(tokens: list[Token]) -> list[InlineNode]:
         elif tok.type == "image":
             stack[-1].append(Image(src=_attr(tok, "src"), alt=tok.content))
         elif tok.type == "dfm_image":
-            # ``[[img:path width=2cm]]``：第一段是路径，其余是属性
+            # ``[[img:path width=2cm alt=示意图]]``：第一段是路径，其余是属性
             target = tok.content.split()
-            stack[-1].append(Image(src=target[0] if target else "", alt=""))
+            stack[-1].append(
+                Image(src=target[0] if target else "", alt=_image_attribute([tok], "alt"))
+            )
         elif tok.type == "dfm_pagebreak":
             stack[-1].append(Break())
         elif tok.type == "dfm_toc":
@@ -642,7 +644,7 @@ def _paragraph_block(open_token: Token, inline_token: Token | None) -> BlockNode
         image = content[0]
         return ImageBlock(
             src=image.src,
-            alt=image.alt,
+            alt=image.alt or _image_attribute(children, "alt"),
             width=_image_attribute(children, "width"),
             align=_image_attribute(children, "align"),
             wrap=_image_attribute(children, "wrap"),

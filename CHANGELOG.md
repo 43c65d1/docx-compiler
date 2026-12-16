@@ -6,6 +6,29 @@
 
 ## [Unreleased]
 
+### 新增（版本切换脚本）
+
+- 新增 `scripts/bump_version.py`：一条命令同步 `pyproject.toml`、`uv.lock` 项目条目、
+  `cli.VERSION`、README / LIMITATIONS / protocol 的当前版本；
+- `--check` 只检查不写盘；不改 CHANGELOG、tag 或 git 历史。
+
+### 新增（预览构建 workflow）
+
+- 新增 `.github/workflows/preview.yml`：`workflow_dispatch` 手动构建指定 ref 的
+  wheel/sdist/源码包并上传 Actions artifact，不创建 GitHub Release。
+
+### 新增（`check --fix` 内容修复）
+
+- `[[img:...]]` 缺 `alt=` 时自动补图片文件名（去扩展名）；`alt=""` 保留为装饰图；
+- 带 `#id` 的 `caption` / `table` 空题注补固定占位 `（待补充）`；
+- `alt=` 写入 DOCX 图片的 `wp:docPr/@descr`；Markdown `![alt](...)` 的 alt 同样生效。
+
+### 维护（CI 触发范围）
+
+- `ci.yml` 的 `push` 增加 `branches: ["**"]`：推 `v*` tag 只触发 Release，
+  不再额外跑一次 CI；
+- 分支/PR 仍在 Python 3.11 / 3.12 验证；tag 发布测试由 Release 在 3.12 上执行。
+
 ## [1.0.2] - 2026-12-15
 
 ### 修复（源码包相对输出目录）

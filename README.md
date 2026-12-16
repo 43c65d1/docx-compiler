@@ -15,7 +15,7 @@
 分节/页码/页眉页脚/封面、`[output]` 输出与日志系统、`[inline]` 语义名映射、
 `docxc bug-report` 报错出口。
 
-> **当前状态：稳定版 `1.0.2`**（接口与 config 按 [docs/protocol.md](docs/protocol.md) 冻结）。测试全绿、覆盖率 ≈89%，
+> **当前状态：稳定版 `1.0.3`**（接口与 config 按 [docs/protocol.md](docs/protocol.md) 冻结）。测试全绿、覆盖率 ≈89%，
 > 产出用官方 ECMA-376 XSD 校验。
 > **未实现**的见 [LIMITATIONS.md](LIMITATIONS.md)（例如目录 TOC 生成、预设库）。
 >
@@ -267,7 +267,8 @@ CI（[.github/workflows/ci.yml](.github/workflows/ci.yml)）在 Python 3.11 / 3.
 安装**（`uv sync --locked`：锁与 `pyproject.toml` 不一致会直接失败），随后用 `uv run --locked`
 依次跑 `ruff check` → `ruff format --check` → `mypy` → `pytest`（含覆盖率门槛）。
 发布物由 [.github/workflows/release.yml](.github/workflows/release.yml) 在 **推送 `v*` tag** 时
-构建；分支/PR 只跑 CI，不存在每次提交都发版的问题。
+构建；分支/PR 只跑 CI，tag 只触发 Release、不额外触发 CI，不存在每次提交都发版的问题。
+预览构建用 [.github/workflows/preview.yml](.github/workflows/preview.yml) 手动触发，产物作为 Actions artifact 上传，不创建 Release。
 依赖升级由 [.github/workflows/deps-nightly.yml](.github/workflows/deps-nightly.yml) 每晚
 `uv lock --upgrade` 后全量验证（探测器，不阻塞 PR）；升级后解析出的版本集合与上次
 成功运行一致时自动跳过，只有上游真的发布新版本才跑。

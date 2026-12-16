@@ -60,7 +60,7 @@ EXIT_ENV_ERROR = 3  # 环境/外部工具错误（如 PDF 引擎缺失或转换�
 
 #: 回退版本号（包未安装时用）。改版本请改 pyproject.toml——这里是兜底，
 #: 两者一致性由 tests/test_release.py::test_version_matches_pyproject 守住。
-VERSION = "1.0.2"
+VERSION = "1.0.3"
 
 
 def version_string() -> str:
@@ -435,7 +435,7 @@ def _stats(
 
 
 def _fix_all(path: Path) -> list[PathFix]:
-    """``check --fix`` 的两步：先修主文件，再修 include 目标（各自相对自己的目录）。
+    """``check --fix``：修路径、缺省 alt 与空题注；主文件与 include 目标各按自身目录处理。
 
     先修主文件是为了让 include 路径本身先合法（反斜杠分隔符在 Linux 上会展开失败）；
     展开失败时只跳过 include，不阻止主文件的修正——正常校验随后会把错误报出来。
@@ -473,7 +473,7 @@ def _check(
                 f"已修正 {item.file}:{item.line}: {item.reason}: {item.before} -> {item.after}"
             )
         if not applied:
-            _OUTPUT.log("没有可自动修正的路径")
+            _OUTPUT.log("没有可自动修正的内容")
     config = load_config(config_path or (path.parent / "config.toml"))
     _OUTPUT.log(f"加载 config: {config_path or (path.parent / 'config.toml')}")
     _apply_output_config(config)
@@ -776,8 +776,8 @@ def _build_parser() -> argparse.ArgumentParser:
     check.add_argument(
         "--fix",
         action="store_true",
-        help="自动修正可证明安全的路径问题（分隔符、./ 前缀、大小写；含 include 目标），"
-        "再校验；与 --json 互斥",
+        help="自动修正路径问题（分隔符、./ 前缀、大小写；含 include 目标）、缺省 alt "
+        "与空题注，再校验；与 --json 互斥",
     )
     check.add_argument(
         "--strict",
