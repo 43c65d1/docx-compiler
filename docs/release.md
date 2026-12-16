@@ -8,6 +8,16 @@
 - `src/docxc/cli.py` 的 `VERSION` 兜底常量必须同步；
 - 三处一致性由 `tests/meta/test_release.py` 与 `scripts/release_check.py` 检查。
 
+机械同步统一使用：
+
+```bash
+python scripts/bump_version.py X.Y.Z
+python scripts/bump_version.py X.Y.Z --check
+```
+
+脚本只改 `pyproject.toml` / `uv.lock` 项目条目 / `cli.VERSION` / README / LIMITATIONS /
+protocol；不改 `CHANGELOG`、tag 或 git 历史。
+
 ## 版本判定
 
 版本由**一次发布窗口的变更集**推导，不对应单个提交：
@@ -32,7 +42,7 @@
 1. 汇总 `main` 最近 tag 到 `dev` 的变更集，确定版本级别；
 2. 在 `dev` 完成 `CHANGELOG` 定版：把 `[Unreleased]` 改为 `[版本] - 日期`，
    并新开空的 `[Unreleased]`；
-3. 升 `pyproject` / `uv.lock` / `cli.VERSION`，提交 `chore(release): vX`；
+3. 运行 `python scripts/bump_version.py <版本>`（同步 pyproject / uv.lock / cli.VERSION / 文档），提交 `chore(release): vX`；
 4. 合并 `dev` 到 `main`（`--ff-only` 优先）；
 5. 在 `main` 打 annotated tag：
    `git tag -a vX -m "DOCX Compiler vX"`；
