@@ -453,7 +453,8 @@ $$ x^2 $$
 换算成物理尺寸（与 Word「插入图片」同口径；没有分辨率信息时用 `[image] dpi`）。
 GIF / BMP / TIFF / SVG / WebP 不做这项换算，这些格式建议显式写 `width`。
 
-单张图片可覆盖默认：`[[img:pics/a.png width=3cm align=center]]`。
+单张图片可覆盖默认：`[[img:pics/a.png width=3cm align=center]]`。`alt=` 写入图片的替代文本
+（DOCX 的 `wp:docPr/@descr`）；`alt=""` 表示装饰图，不写描述；Markdown `![说明](...)` 的 alt 同样生效。
 
 图片后**紧跟图题**时：图片段落自动 `keepNext`（不会图题跑到下一页）、
 图题段落 `keepLines`（图题不被拆开）。图题默认居中。
@@ -992,13 +993,13 @@ docxc build thesis.md -c config.toml -o thesis.docx --watch
   关掉 Word 后自动恢复并提示一次；
 - `Ctrl+C` 退出（退出码 `130`）。
 
-**修正常见的路径问题（`check --fix`）**
+**自动修正常见的路径、alt 与空题注（`check --fix`）**
 
 ```bash
 docxc check thesis.md -c config.toml --fix
 ```
 
-只改「修正后仍指向同一个已存在文件」的路径，渲染结果不变：
+路径类只改「修正后仍指向同一个已存在文件」的路径，渲染结果不变：
 
 | 修正 | 例 |
 |---|---|
@@ -1006,8 +1007,15 @@ docxc check thesis.md -c config.toml --fix
 | 冗余前缀 / 重复分隔符 | `./pics/a.png`、`pics//a.png` → `pics/a.png` |
 | 大小写按磁盘实际名字 | `Pics/Photo.PNG` → `pics/photo.png` |
 
+内容类只做确定性填充，不替用户编语义：
+
+| 修正 | 例 |
+|---|---|
+| 缺省 alt | `[[img:pics/a.png]]` → `[[img:pics/a.png alt=a]]`（文件名去扩展名；`alt=""` 表示装饰图，保留；Markdown `![alt](...)` 原样保留） |
+| 空题注 | `\begin{caption #fig:1}\end{caption}` → 插入 `（待补充）`（只处理带 `#id` 的 `caption` / `table` 块） |
+
 - 同时修正 include 目标文件：每个文件按**自己所在目录**解析；主文件先修（让 include 路径先合法），再逐个修目标；
-- **不修**正文、题注、标题编号、样式名、引用标签、未知语言、未闭合标记——这些要人判断；
+- **不修**正文、已有 alt、非空题注、标题编号、样式名、引用标签、未知语言、未闭合标记——这些要人判断；
 - 找不到文件的路径不动（不替你猜位置）；
 - `--fix` 与 `--json` 互斥；修完继续正常校验，仍有问题退出码 `1`；
 - 写回保留 BOM 与原换行风格（LF / CRLF / 混合、末尾有无换行都不动），编码统一为 UTF-8（与内部约定一致）。
