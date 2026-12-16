@@ -96,8 +96,9 @@ tag 推送不会额外触发 CI。分支与 PR 不会构建发布物。tag 必�
 检出并校验 tag 指向 HEAD。
 
 - 预发布 tag（`vX.Y.ZbN`）自动标记 GitHub prerelease；
-- 预览分支构建不要打正式 tag：用 `workflow_dispatch`（后续按需）或本地
-  `uv build` / `scripts/package.sh`，避免占用发布 workflow；
+- 预览分支构建不要打正式 tag：手动触发 `.github/workflows/preview.yml`（`workflow_dispatch`，
+  默认 `develop`），只上传 wheel/sdist/源码包与 `SHA256SUMS` 为 Actions artifact，
+  不创建 Release；也可本地 `uv build` / `scripts/package.sh`，避免占用发布 workflow；
 - 发布 workflow 在 Python 3.12 上跑全量测试与 `release_check`，构建 wheel/sdist/源码包、
   生成 `SHA256SUMS` 与发布说明，再创建 GitHub Release；Python 3.11 由分支/PR CI 覆盖。
 

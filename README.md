@@ -268,6 +268,7 @@ CI（[.github/workflows/ci.yml](.github/workflows/ci.yml)）在 Python 3.11 / 3.
 依次跑 `ruff check` → `ruff format --check` → `mypy` → `pytest`（含覆盖率门槛）。
 发布物由 [.github/workflows/release.yml](.github/workflows/release.yml) 在 **推送 `v*` tag** 时
 构建；分支/PR 只跑 CI，tag 只触发 Release、不额外触发 CI，不存在每次提交都发版的问题。
+预览构建用 [.github/workflows/preview.yml](.github/workflows/preview.yml) 手动触发，产物作为 Actions artifact 上传，不创建 Release。
 依赖升级由 [.github/workflows/deps-nightly.yml](.github/workflows/deps-nightly.yml) 每晚
 `uv lock --upgrade` 后全量验证（探测器，不阻塞 PR）；升级后解析出的版本集合与上次
 成功运行一致时自动跳过，只有上游真的发布新版本才跑。
