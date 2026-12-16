@@ -1,0 +1,51 @@
+name: Preview
+
+# 手动构建预览产物：不要求 tag、不创建 GitHub Release；默认构建 develop。
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "要构建的 git ref（默认 develop）"
+        required: true
+        default: "develop"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+
+      - name: 安装依赖
+        run: uv sync --locked --extra dev
+
+      - name: 测试
+        run: uv run --locked pytest
+
+      - name: 构建预览产物
+        run: |
+          mkdir -p .tmp/preview
+          uv build --out-dir .tmp/preview
+          bash scripts/package.sh .tmp/preview
+          (cd .tmp/preview && sha256sum * > SHA256SUMS)
+
+      - name: 上传预览产物
+        uses: actions/upload-artifact@v6
+        with:
+          name: preview-${{ github.run_id }}
+          path: .tmp/preview/*
+          if-no-files-found: error

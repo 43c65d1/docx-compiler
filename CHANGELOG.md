@@ -6,6 +6,11 @@
 
 ## [Unreleased]
 
+### 新增（预览构建 workflow）
+
+- 新增 `.github/workflows/preview.yml`：`workflow_dispatch` 手动构建指定 ref 的
+  wheel/sdist/源码包并上传 Actions artifact，不创建 GitHub Release。
+
 ### 新增（`check --fix` 内容修复）
 
 - `[[img:...]]` 缺 `alt=` 时自动补图片文件名（去扩展名）；`alt=""` 保留为装饰图；
