@@ -6,6 +6,8 @@
 
 ## [Unreleased]
 
+## [1.0.4] - 2026-12-17
+
 ### 新增（版本切换脚本）
 
 - 新增 `scripts/bump_version.py`：一条命令同步 `pyproject.toml`、`uv.lock` 项目条目、
