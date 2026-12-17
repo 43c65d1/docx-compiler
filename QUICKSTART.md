@@ -1,8 +1,8 @@
 # DOCX Compiler 快速上手
 
 > 面向**拿到源码包的同学**。目标：15 分钟内从零到打出第一份 `.docx`。
-> 本项目是「纯文本 + 样式表 → Word 文档」的排版编译器，**不要求安装到系统**，
-> 也不需要 PyPI / wheel。
+> 本项目是「纯文本 + 样式表 → Word 文档」的排版编译器，**不要求安装到系统**；
+> PyPI 已发布版本也可以直接 `pip install docx-compiler` 或 `uv tool install docx-compiler`。
 
 ---
 

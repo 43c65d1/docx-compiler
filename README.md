@@ -26,6 +26,16 @@
 
 ## 安装
 
+从 PyPI 安装（推荐）：
+
+```bash
+pip install docx-compiler
+# 或
+uv tool install docx-compiler
+```
+
+从源码安装（开发）：
+
 ```bash
 # 推荐：自动挑一个当前可用的软件源（内外网状态会变，脚本运行期自己试）
 # 按你的终端挑一行，四个入口做同一件事：
