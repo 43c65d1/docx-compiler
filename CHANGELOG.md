@@ -6,6 +6,8 @@
 
 ## [Unreleased]
 
+## [1.0.5] - 2026-12-17
+
 ### 新增（PyPI 发布）
 
 - `.github/workflows/release.yml` 在 tag 校验、测试和构建后通过 Trusted Publishing 发布 PyPI；

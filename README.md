@@ -15,7 +15,7 @@
 分节/页码/页眉页脚/封面、`[output]` 输出与日志系统、`[inline]` 语义名映射、
 `docxc bug-report` 报错出口。
 
-> **当前状态：稳定版 `1.0.4`**（接口与 config 按 [docs/protocol.md](docs/protocol.md) 冻结）。测试全绿、覆盖率 ≈89%，
+> **当前状态：稳定版 `1.0.5`**（接口与 config 按 [docs/protocol.md](docs/protocol.md) 冻结）。测试全绿、覆盖率 ≈89%，
 > 产出用官方 ECMA-376 XSD 校验。
 > **未实现**的见 [LIMITATIONS.md](LIMITATIONS.md)（例如目录 TOC 生成、预设库）。
 >
