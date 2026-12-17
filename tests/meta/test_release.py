@@ -162,6 +162,35 @@ def test_release_workflow_only_runs_on_tags() -> None:
     assert "branches:" not in text
 
 
+def test_pypi_project_metadata() -> None:
+    """PyPI 的入口、README 与项目链接必须有可发布的元数据。"""
+    project = _pyproject()["project"]
+    assert project["name"] == "docx-compiler"
+    assert project["readme"] == "README.md"
+    assert (ROOT / project["readme"]).is_file()
+    assert project["scripts"]["docxc"] == "docxc.cli:main"
+    assert project["urls"]["Changelog"].endswith("/CHANGELOG.md")
+    assert "docx" in project["keywords"]
+
+
+def test_release_workflow_publishes_to_pypi() -> None:
+    """tag 发布链必须先构建、再走 Trusted Publishing，最后创建 GitHub Release。"""
+    text = (ROOT / ".github" / "workflows" / "release.yml").read_text(encoding="utf-8")
+    assert "id-token: write" in text
+    assert "environment: pypi" in text
+    assert "pypa/gh-action-pypi-publish@release/v1" in text
+    assert "packages-dir: .tmp/pypi/" in text
+    assert "skip-existing: true" in text
+    assert "uv build --out-dir .tmp/pypi" in text
+    assert "PYPI_API_TOKEN" not in text
+    assert (
+        text.index("校验版本与 tag")
+        < text.index("构建产物")
+        < text.index("发布到 PyPI")
+        < text.index("创建 GitHub Release")
+    )
+
+
 @pytest.mark.parametrize("name", ["LICENSE", "THIRD_PARTY.md"])
 def test_package_script_ships_license_files(name: str) -> None:
     text = (ROOT / "scripts" / "package.sh").read_text(encoding="utf-8")
