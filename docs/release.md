@@ -46,7 +46,27 @@ protocol；不改 `CHANGELOG`、tag 或 git 历史。
 4. 合并 `dev` 到 `main`（`--ff-only` 优先）；
 5. 在 `main` 打 annotated tag：
    `git tag -a vX -m "DOCX Compiler vX"`；
-6. 推送 `main` 与 tag；用 `python scripts/release_check.py --tag vX` 复核。
+6. 推送 `main` 与 tag；用 `python scripts/release_check.py --tag vX` 复核；
+7. Release workflow 通过后确认 PyPI 项目页出现新版本并完成安装冒烟；首次发布前按下一节配置。
+
+## PyPI 发布（Trusted Publishing）
+
+`.github/workflows/release.yml` 在版本校验、测试、构建成功后发布 PyPI，使用 OIDC
+Trusted Publishing，不使用 API token。
+
+首次发布前需要在 PyPI 的项目发布设置中添加 Pending Publisher，并在 GitHub
+仓库创建 environment：
+
+- PyPI 项目名：`docx-compiler`
+- GitHub Owner / Repository：`43c65d1` / `docx-compiler`
+- Workflow：`release.yml`
+- Environment：`pypi`
+
+PyPI 与 GitHub 两边的仓库、工作流名、环境名必须一致；改动时要同步。
+
+workflow 把只含 wheel / sdist 的 `.tmp/pypi` 交给
+`pypa/gh-action-pypi-publish`；GitHub Release 资产仍从 `.tmp/release` 上传。
+`skip-existing: true` 只用于工作流重跑；同一版本上传 PyPI 后不能覆盖，需要发新版本。
 
 ## Tag 保护
 
@@ -71,12 +91,15 @@ tag 命名/注解/指向 HEAD/属于 main 历史。开发中只查版本与 CHAN
 ## 发布产物
 
 ```bash
-uv build --out-dir .tmp/release
+uv build --out-dir .tmp/pypi
+mkdir -p .tmp/release
+cp .tmp/pypi/* .tmp/release/
 python scripts/release_notes.py vX > .tmp/release/RELEASE_NOTES.md
 bash scripts/package.sh .tmp/release
 (cd .tmp/release && sha256sum * > SHA256SUMS)
 ```
 
+- `.tmp/pypi`：只含 wheel / sdist，用于 PyPI；
 - wheel / sdist：`docx_compiler-<version>*`；
 - 源码包：`docx-compiler-<version>-src.tar.gz` / `.zip`；
 - 校验和：`SHA256SUMS`（PowerShell 用 `Get-FileHash` 校验）；

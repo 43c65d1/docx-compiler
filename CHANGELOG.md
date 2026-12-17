@@ -6,6 +6,14 @@
 
 ## [Unreleased]
 
+## [1.0.5] - 2026-12-17
+
+### 新增（PyPI 发布）
+
+- `.github/workflows/release.yml` 在 tag 校验、测试和构建后通过 Trusted Publishing 发布 PyPI；
+- 构建 `.tmp/pypi` 仅含 wheel/sdist，GitHub Release 仍附带源码包与校验和；
+- 发布链路不需要 API token，首次发布需在 PyPI 配置 Trusted Publisher。
+
 ## [1.0.4] - 2026-12-17
 
 ### 新增（版本切换脚本）

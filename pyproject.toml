@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "docx-compiler"
-version = "1.0.4"
+version = "1.0.5"
 description = "DFM + TOML -> DOCX 排版编译器"
 readme = "README.md"
 license = "MIT"
@@ -18,6 +18,7 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Topic :: Text Processing :: Markup",
 ]
+keywords = ["docx", "word", "markdown", "document", "typesetting", "ooxml"]
 requires-python = ">=3.11"
 dependencies = [
     "markdown-it-py>=3.0",
@@ -44,6 +45,7 @@ docxc = "docxc.cli:main"
 Homepage = "https://github.com/43c65d1/docx-compiler"
 Repository = "https://github.com/43c65d1/docx-compiler"
 Issues = "https://github.com/43c65d1/docx-compiler/issues"
+Changelog = "https://github.com/43c65d1/docx-compiler/blob/main/CHANGELOG.md"
 
 [tool.setuptools.packages.find]
 where = ["src"]

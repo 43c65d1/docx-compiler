@@ -15,7 +15,7 @@
 分节/页码/页眉页脚/封面、`[output]` 输出与日志系统、`[inline]` 语义名映射、
 `docxc bug-report` 报错出口。
 
-> **当前状态：稳定版 `1.0.4`**（接口与 config 按 [docs/protocol.md](docs/protocol.md) 冻结）。测试全绿、覆盖率 ≈89%，
+> **当前状态：稳定版 `1.0.5`**（接口与 config 按 [docs/protocol.md](docs/protocol.md) 冻结）。测试全绿、覆盖率 ≈89%，
 > 产出用官方 ECMA-376 XSD 校验。
 > **未实现**的见 [LIMITATIONS.md](LIMITATIONS.md)（例如目录 TOC 生成、预设库）。
 >
@@ -25,6 +25,16 @@
 > **要改代码**：[HANDOFF.md](HANDOFF.md)（架构、模块地图、测试策略、OOXML 硬约束）
 
 ## 安装
+
+从 PyPI 安装（推荐）：
+
+```bash
+pip install docx-compiler
+# 或
+uv tool install docx-compiler
+```
+
+从源码安装（开发）：
 
 ```bash
 # 推荐：自动挑一个当前可用的软件源（内外网状态会变，脚本运行期自己试）
